@@ -1,0 +1,24 @@
+name: baseline
+
+# The shared static baseline (secrets, insecure code, workflow security and syntax, and
+# dependency vulnerabilities while this repo is public), the same one the bounded-systems
+# org gets from its ruleset. This repo is user-owned, so it opts in here instead.
+# Report-only: findings are warnings, never a block.
+#
+# The pin is ONE sha of bounded-systems/ci-workflows baseline.yml, which calls every lane
+# by local path, so bumping it bumps them all.
+on:
+  pull_request:
+
+concurrency:
+  group: baseline-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    permissions:
+      contents: read
+    uses: bounded-systems/ci-workflows/.github/workflows/baseline.yml@313053b174f4bcbd4613d28af6e7ed301d471c86 # baseline.yml (ci-workflows#100, merged)
