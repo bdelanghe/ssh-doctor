@@ -14,7 +14,7 @@ These checks can help troubleshoot issues with SSH configuration and connectivit
 ## Usage
 Simply run the script from your terminal:
 ```bash
-./ssh_doctor.sh
+./doctor.sh
 ```
 The script will then provide a detailed status report, checking your SSH setup and offering advice on how to fix any identified issues.
 
