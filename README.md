@@ -7,7 +7,6 @@ The SSH Doctor is a Bash script designed to diagnose common issues with SSH setu
 - Lists all the identities currently added to the SSH agent.
 - Lists all known hosts from the SSH configuration.
 - Lists all SSH public keys.
-- Checks if it can connect to all known hosts.
 
 These checks can help troubleshoot issues with SSH configuration and connectivity. It is a handy tool for those who rely on SSH for secure remote operations. 
 
