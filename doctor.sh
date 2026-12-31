@@ -23,12 +23,13 @@ ssh_agent_running() {
 }
 ssh_agent_identities() {
 	local identities
-	identities=$(ssh-add -l 2>&1)
-	if [[ $identities != "The agent has no identities." ]]; then
+	if identities=$(ssh-add -l 2>&1); then
 		printf 'current ssh-identities:\n%s\n' "$identities"
-	else
+	elif [[ $identities == "The agent has no identities." ]]; then
 		# shellcheck disable=SC2016
 		printf 'agent has no identities: please add with "ssh-add ~/.ssh/{ssh-key-name}"\n'
+	else
+		printf 'unable to list identities: %s\n' "$identities"
 	fi
 }
 ssh_known_hosts() {
@@ -42,7 +43,8 @@ ssh_known_hosts() {
                 local domain
                 # Split by space and get the first field which is the host name.
                 domain=$(echo "$line" | awk '{print $1}')
-                if ! [[ "${KNOWN_DOMAINS[@]}" =~ "${domain}" ]]; then
+                # Names hold no spaces, so a space on each side compares whole names.
+                if [[ $domain && " ${KNOWN_DOMAINS[*]} " != *" $domain "* ]]; then
                     KNOWN_DOMAINS+=("$domain")
                 fi
             fi
@@ -58,7 +60,7 @@ ssh_known_hosts() {
 }
 ssh_keys_pub() {
 	local keys
-	keys=$(find ~/.ssh -name "*.pub" -depth 1)
+	keys=$(find ~/.ssh -maxdepth 1 -name "*.pub")
 	if [[ $keys ]]; then
 		printf 'current public keys:\n%s\n' "$keys"
 	else
